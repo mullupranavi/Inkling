@@ -1,0 +1,90 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/newsreader";
+/* Telugu and Hindi summaries: only the script subsets, regular weight. */
+@import "@fontsource/noto-serif-telugu/telugu-400.css";
+@import "@fontsource/noto-serif-devanagari/devanagari-400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-display antialiased;
+    /* Engineering graph paper: 4 mm minor grid, 2 cm major grid. */
+    background-image:
+      linear-gradient(to right, rgb(214 223 235 / 0.9) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(214 223 235 / 0.9) 1px, transparent 1px),
+      linear-gradient(to right, rgb(214 223 235 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(214 223 235 / 0.35) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  }
+  :focus-visible {
+    outline: 3px solid #ff3b5c;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: #ffe066;
+  }
+}
+
+@layer components {
+  /* A highlighter stroke: slightly ragged ends, wraps cleanly across lines. */
+  .mark {
+    --hl: #ffe066;
+    background-image: linear-gradient(
+      100deg,
+      transparent 0.15em,
+      var(--hl) 0.3em,
+      var(--hl) calc(100% - 0.35em),
+      transparent calc(100% - 0.1em)
+    );
+    background-size: 100% 62%;
+    background-position: 0 78%;
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.2em;
+    margin: 0 -0.2em;
+  }
+
+  /* Sheet of paper laid on the grid: crisp edge, offset ink shadow (no soft grey blur). */
+  .sheet {
+    @apply bg-white border-2 border-ink rounded-[14px];
+    box-shadow: 6px 6px 0 0 #13203b;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-[0.8rem] font-semibold leading-5;
+  }
+
+  .link-underline {
+    @apply underline decoration-2 underline-offset-4 decoration-pulse/60 hover:decoration-pulse;
+  }
+}
+
+/* --- Today's ranking strip: tiles settle in once, in order, when the page opens. --- */
+.rank-tile {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: settle 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes settle {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank-tile {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
